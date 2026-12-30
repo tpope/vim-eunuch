@@ -250,8 +250,8 @@ function! s:Grep(bang, args, prg, type) abort
       let &shellpipe = "| tee"
     endif
     execute a:type.'grep! '.a:args
-    if empty(a:bang) && !empty(getqflist())
-      return 'cfirst'
+    if empty(a:bang) && !empty(a:type ==# 'l' ? getloclist(0) : getqflist())
+      return a:type ==# 'l' ? 'lfirst' : 'cfirst'
     else
       return ''
     endif
